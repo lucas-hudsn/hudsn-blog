@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hudsn-blog</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>hudsn-blog</h1>
+        <p>A simple blog built with FastAPI</p>
+    </header>
+
+    <main class="container">
+        {% for post in posts %}
+        <article class="post-card">
+            <h2>{{ post.title }}</h2>
+            <small>{{ post.date }}</small>
+            <p>{{ post.excerpt }}</p>
+            <a href="#" class="read-more">Read More →</a>
+        </article>
+        {% endfor %}
+    </main>
+</body>
+</html>
