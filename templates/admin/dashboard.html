@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DASHBOARD // ADMIN</title>
+    <link rel="stylesheet" href="/static/digital-theme.css">
+</head>
+<body>
+    <div class="crt-wrapper">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="/" class="nav-brand text-glow">LUCASHUDSN</a>
+                <div class="nav-menu">
+                    <a href="/" class="nav-link">HOME</a>
+                    <a href="/logout" class="nav-link">LOGOUT</a>
+                </div>
+            </div>
+        </nav>
+
+        <main class="container">
+            <header class="hero" style="padding: 3rem 0; margin-bottom: 2rem;">
+                <h1 class="text-glow">COMMAND_CENTER</h1>
+                <p>Welcome back, Administrator.</p>
+            </header>
+
+            <div class="grid">
+                <!-- Manage Posts -->
+                <div class="card">
+                    <h2 class="card-title">DATA_LOGS</h2>
+                    <p class="card-excerpt">Write, edit, or purge blog entries from the database.</p>
+                    <a href="/admin/posts" class="btn btn-block">MANAGE_POSTS</a>
+                </div>
+
+                <!-- Manage Images -->
+                <div class="card">
+                    <h2 class="card-title">VISUAL_ASSETS</h2>
+                    <p class="card-excerpt">Upload and organize image files for transmission.</p>
+                    <a href="/admin/images" class="btn btn-block">MANAGE_IMAGES</a>
+                </div>
+
+                <!-- System Status (Placeholder) -->
+                <div class="card">
+                    <h2 class="card-title">SYSTEM_STATUS</h2>
+                    <p class="card-excerpt">Database Integrity: 100%<br>Uptime: STABLE</p>
+                    <button class="btn btn-block" disabled style="opacity: 0.5;">DIAGNOSTICS</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>ADMIN_SESSION_ACTIVE // SECURE_CONNECTION</p>
+        </footer>
+    </div>
+</body>
+</html>

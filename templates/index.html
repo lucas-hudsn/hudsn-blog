@@ -3,24 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>hudsn-blog</title>
-    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+    <title>LUCASHUDSN // DIGITAL BLOG</title>
+    <link rel="stylesheet" href="/static/digital-theme.css">
 </head>
 <body>
-    <header>
-        <h1>hudsn-blog</h1>
-        <p>A simple blog built with FastAPI</p>
-    </header>
+    <div class="crt-wrapper">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="/" class="nav-brand text-glow">LUCASHUDSN</a>
+                <div class="nav-menu">
+                    <a href="/" class="nav-link">HOME</a>
+                    {% if is_admin %}
+                        <a href="/admin/dashboard" class="nav-link">DASHBOARD</a>
+                        <a href="/logout" class="nav-link">LOGOUT</a>
+                    {% else %}
+                        <a href="/admin/login" class="nav-link">SIGN IN</a>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
 
-    <main class="container">
-        {% for post in posts %}
-        <article class="post-card">
-            <h2>{{ post.title }}</h2>
-            <small>{{ post.date }}</small>
-            <p>{{ post.excerpt }}</p>
-            <a href="#" class="read-more">Read More →</a>
-        </article>
-        {% endfor %}
-    </main>
+        <!-- Hero -->
+        <header class="hero">
+            <div class="container">
+                <h1 class="text-glow">SYSTEM_ONLINE</h1>
+                <p>Establishing secure connection to developer thoughts...</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container">
+            <div class="grid">
+                {% for post in posts %}
+                <article class="card">
+                    <div class="card-meta">{{ post.date }} // BLOG_POST</div>
+                    <h2 class="card-title">{{ post.title }}</h2>
+                    <p class="card-excerpt">{{ post.excerpt }}</p>
+                    <a href="/post/{{ post.id }}" class="btn btn-block">READ_DATA_PACKET</a>
+                </article>
+                {% else %}
+                <div class="card" style="grid-column: 1/-1; text-align: center;">
+                    <h2 class="card-title">NO_DATA_FOUND</h2>
+                    <p>The signal is silent. Check back later.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>EST. 2026 // LUCASHUDSN DIGITAL SYSTEMS // END_OF_LINE</p>
+        </footer>
+    </div>
 </body>
 </html>

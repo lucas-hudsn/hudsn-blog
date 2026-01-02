@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMAGES // ADMIN</title>
+    <link rel="stylesheet" href="/static/digital-theme.css">
+</head>
+<body>
+    <div class="crt-wrapper">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="/admin/dashboard" class="nav-brand text-glow">DASHBOARD</a>
+                <div class="nav-menu">
+                    <a href="/admin/posts" class="nav-link">POSTS</a>
+                    <a href="/logout" class="nav-link">LOGOUT</a>
+                </div>
+            </div>
+        </nav>
+
+        <main class="container">
+            <div class="grid" style="grid-template-columns: 1fr 2fr;">
+                
+                <!-- Upload Form -->
+                <div class="card">
+                    <h2 class="card-title">UPLOAD_ASSET</h2>
+                    <form action="/admin/upload-image" method="post" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label for="image">FILE_SELECT</label>
+                            <input type="file" id="image" name="image" required style="padding: 0.5rem;">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="title">TAG (OPTIONAL)</label>
+                            <input type="text" id="title" name="title" placeholder="Image identifier...">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-block">INITIATE_TRANSFER</button>
+                    </form>
+                </div>
+
+                <!-- Gallery -->
+                <div class="card">
+                    <h2 class="card-title">ASSET_LIBRARY</h2>
+                    
+                    {% if images %}
+                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem;">
+                            {% for img in images %}
+                            <div style="border: 1px solid var(--primary-dim); padding: 0.5rem;">
+                                <a href="/{{ img.filepath }}" target="_blank">
+                                    <img src="/{{ img.filepath }}" alt="{{ img.original_filename }}" style="width: 100%; height: 100px; object-fit: cover; border: 1px solid var(--primary-dim); display: block; margin-bottom: 0.5rem;">
+                                </a>
+                                <div style="font-size: 0.7rem; word-break: break-all;">
+                                    {{ img.original_filename }}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p style="opacity: 0.6; font-style: italic;">No visual assets detected.</p>
+                    {% endif %}
+                </div>
+
+            </div>
+        </main>
+    </div>
+</body>
+</html>

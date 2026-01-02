@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ post.title }} // LUCASHUDSN</title>
+    <link rel="stylesheet" href="/static/digital-theme.css">
+</head>
+<body>
+    <div class="crt-wrapper">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="/" class="nav-brand text-glow">LUCASHUDSN</a>
+                <div class="nav-menu">
+                    <a href="/" class="nav-link">BACK_TO_GRID</a>
+                    {% if is_admin %}
+                        <a href="/admin/dashboard" class="nav-link">DASHBOARD</a>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+
+        <main class="container" style="margin-top: 4rem;">
+            <article class="card" style="border: none; background: transparent; padding: 0;">
+                <div class="card-meta" style="text-align: center; margin-bottom: 2rem;">
+                    {{ post.date }} // SECURE_TRANSMISSION
+                </div>
+                
+                <h1 class="text-glow" style="font-size: 3rem; text-align: center; margin-bottom: 2rem;">
+                    {{ post.title }}
+                </h1>
+
+                <div class="card" style="padding: 3rem; font-size: 1.1rem;">
+                    {{ post.content | nl2br | safe }}
+                </div>
+
+                <div style="margin-top: 2rem; text-align: center;">
+                    <a href="/" class="btn">RETURN_TO_ROOT</a>
+                </div>
+            </article>
+        </main>
+
+        <footer>
+            <p>END_OF_TRANSMISSION</p>
+        </footer>
+    </div>
+</body>
+</html>

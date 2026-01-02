@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  blog:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./blog.db:/app/blog.db
+      - ./uploads:/app/uploads
+      - .:/app
+    environment:
+      - PYTHONPATH=/app
+    restart: unless-stopped

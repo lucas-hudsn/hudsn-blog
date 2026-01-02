@@ -1,7 +1,15 @@
 [project]
 name = "blog"
 version = "0.1.0"
-requires-python = ">=3.14.0"
+requires-python = ">=3.11"
 dependencies = [
     "fastapi[standard]>=0.128.0",
+    "sqlalchemy>=2.0.0",
+    "python-multipart>=0.0.6",
+    "bcrypt>=5.0.0",
+    "itsdangerous>=2.2.0",
 ]
+
+[tool.setuptools]
+py-modules = []
+
