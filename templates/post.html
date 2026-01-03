@@ -20,28 +20,28 @@
             </div>
         </nav>
 
-        <main class="container" style="margin-top: 4rem;">
-            <article class="card" style="border: none; background: transparent; padding: 0;">
-                <div class="card-meta" style="text-align: center; margin-bottom: 2rem;">
-                    {{ post.date }} // SECURE_TRANSMISSION
+        <main class="container">
+            <article class="card post-detail">
+                <div class="card-meta post-date">
+                    {{ post.date }}
                 </div>
                 
-                <h1 class="text-glow" style="font-size: 3rem; text-align: center; margin-bottom: 2rem;">
+                <h1 class="card-title post-heading">
                     {{ post.title }}
                 </h1>
 
-                <div class="card" style="padding: 3rem; font-size: 1.1rem;">
+                <div class="post-body">
                     {{ post.content | nl2br | safe }}
                 </div>
 
-                <div style="margin-top: 2rem; text-align: center;">
-                    <a href="/" class="btn">RETURN_TO_ROOT</a>
+                <div class="post-actions">
+                    <a href="/" class="btn">Back to Home</a>
                 </div>
             </article>
         </main>
 
         <footer>
-            <p>END_OF_TRANSMISSION</p>
+            <p>LucasHudsn Digital Systems &copy; 2026</p>
         </footer>
     </div>
 </body>
